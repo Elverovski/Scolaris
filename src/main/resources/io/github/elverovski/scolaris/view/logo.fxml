@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Logo de Scolaris (64 × 64) : un livre ouvert d'où sort une pousse.
+  Même dessin que docs/branding/scolaris-logo.svg ; inclure avec fx:include
+  et redimensionner avec scaleX / scaleY dans un Group.
+-->
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<Group xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <Rectangle width="64" height="64" arcWidth="32" arcHeight="32">
+        <fill>
+            <LinearGradient startX="0" startY="0" endX="1" endY="1">
+                <stops>
+                    <Stop offset="0"><color><Color fx:value="#047857"/></color></Stop>
+                    <Stop offset="1"><color><Color fx:value="#065F46"/></color></Stop>
+                </stops>
+            </LinearGradient>
+        </fill>
+    </Rectangle>
+    <!-- Pousse -->
+    <SVGPath content="M31 28 H33 V39 H31 Z" fill="#A3E635"/>
+    <SVGPath content="M32 32 C30 24 24 20 15 20 C16 28 23 33 32 32 Z" fill="#CDEFD9"/>
+    <SVGPath content="M32 29 C33 19 40 13 50 12 C50 23 43 30 32 29 Z" fill="#A3E635"/>
+    <!-- Livre ouvert -->
+    <SVGPath content="M10 38 Q21 33 31 39 L31 53 Q21 47 10 52 Z" fill="WHITE"/>
+    <SVGPath content="M54 38 Q43 33 33 39 L33 53 Q43 47 54 52 Z" fill="WHITE"/>
+</Group>

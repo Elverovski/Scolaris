@@ -1,0 +1,41 @@
+[ {
+  "identifiant" : "2024-0012",
+  "nom" : "Lavoie",
+  "prenom" : "Émilie",
+  "coteR" : 31.42
+}, {
+  "identifiant" : "2024-0047",
+  "nom" : "Nguyen",
+  "prenom" : "Thomas",
+  "coteR" : 28.75
+}, {
+  "identifiant" : "2024-0103",
+  "nom" : "Morin",
+  "prenom" : "Camille",
+  "coteR" : 33.10
+}, {
+  "identifiant" : "2024-0158",
+  "nom" : "Diallo",
+  "prenom" : "Aminata",
+  "coteR" : 26.94
+}, {
+  "identifiant" : "2024-0211",
+  "nom" : "Pelletier",
+  "prenom" : "Samuel",
+  "coteR" : 24.30
+}, {
+  "identifiant" : "2024-0276",
+  "nom" : "Rodriguez",
+  "prenom" : "Valentina",
+  "coteR" : 29.88
+}, {
+  "identifiant" : "2024-0302",
+  "nom" : "Fortin",
+  "prenom" : "Olivier",
+  "coteR" : 22.65
+}, {
+  "identifiant" : "2024-0345",
+  "nom" : "Haddad",
+  "prenom" : "Yasmine",
+  "coteR" : 35.07
+} ]

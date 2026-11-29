@@ -1,0 +1,26 @@
+[ {
+  "identifiant" : "P-1001",
+  "nom" : "Tremblay",
+  "prenom" : "Julie",
+  "salaire" : 78500.0
+}, {
+  "identifiant" : "P-1002",
+  "nom" : "Gagnon",
+  "prenom" : "Marc-André",
+  "salaire" : 74200.0
+}, {
+  "identifiant" : "P-1003",
+  "nom" : "Roy",
+  "prenom" : "Sophie",
+  "salaire" : 81000.0
+}, {
+  "identifiant" : "P-1004",
+  "nom" : "Côté",
+  "prenom" : "Alexandre",
+  "salaire" : 69800.0
+}, {
+  "identifiant" : "P-1005",
+  "nom" : "Bouchard",
+  "prenom" : "Nadia",
+  "salaire" : 72350.0
+} ]

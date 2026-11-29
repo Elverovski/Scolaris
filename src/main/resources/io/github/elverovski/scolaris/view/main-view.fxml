@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="io.github.elverovski.scolaris.controller.MainController"
+            styleClass="app-root" stylesheets="@../css/theme.css"
+            prefWidth="1100.0" prefHeight="700.0" minWidth="960.0" minHeight="620.0">
+
+    <fx:define>
+        <ToggleGroup fx:id="navigation"/>
+    </fx:define>
+
+    <!-- ===================== Barre latérale ===================== -->
+    <left>
+        <VBox styleClass="sidebar" spacing="4.0">
+            <HBox styleClass="brand">
+                <Group>
+                    <fx:include source="logo.fxml" scaleX="0.625" scaleY="0.625"/>
+                </Group>
+                <VBox alignment="CENTER_LEFT">
+                    <Label styleClass="brand-title" text="Scolaris"/>
+                    <Label styleClass="brand-tagline" text="Gestion scolaire"/>
+                </VBox>
+            </HBox>
+
+            <Label styleClass="sidebar-section" text="MENU"/>
+
+            <ToggleButton fx:id="navAccueil" text="Accueil" onAction="#afficherAccueil"
+                          toggleGroup="$navigation" selected="true"
+                          styleClass="nav-button" maxWidth="Infinity" mnemonicParsing="false">
+                <graphic>
+                    <SVGPath styleClass="nav-icon" fillRule="EVEN_ODD"
+                             content="M9 1.5 L17 8.5 L15 8.5 L15 16 L11 16 L11 11 L7 11 L7 16 L3 16 L3 8.5 L1 8.5 Z"/>
+                </graphic>
+            </ToggleButton>
+
+            <ToggleButton fx:id="navCours" text="Cours" onAction="#afficherCours"
+                          toggleGroup="$navigation"
+                          styleClass="nav-button" maxWidth="Infinity" mnemonicParsing="false">
+                <graphic>
+                    <SVGPath styleClass="nav-icon" fillRule="EVEN_ODD"
+                             content="M1 3 L7 3 Q8.3 3 8.3 4.3 L8.3 16 Q8.3 15 7 15 L1 15 Z M17 3 L11 3 Q9.7 3 9.7 4.3 L9.7 16 Q9.7 15 11 15 L17 15 Z"/>
+                </graphic>
+            </ToggleButton>
+
+            <ToggleButton fx:id="navProfesseurs" text="Professeurs" onAction="#afficherProfesseurs"
+                          toggleGroup="$navigation"
+                          styleClass="nav-button" maxWidth="Infinity" mnemonicParsing="false">
+                <graphic>
+                    <SVGPath styleClass="nav-icon" fillRule="EVEN_ODD"
+                             content="M9 1.5 A3.75 3.75 0 1 1 9 9 A3.75 3.75 0 1 1 9 1.5 Z M1.5 16.5 C1.5 12.6 4.8 10.5 9 10.5 C13.2 10.5 16.5 12.6 16.5 16.5 Z"/>
+                </graphic>
+            </ToggleButton>
+
+            <ToggleButton fx:id="navEtudiants" text="Étudiants" onAction="#afficherEtudiants"
+                          toggleGroup="$navigation"
+                          styleClass="nav-button" maxWidth="Infinity" mnemonicParsing="false">
+                <graphic>
+                    <SVGPath styleClass="nav-icon" fillRule="EVEN_ODD"
+                             content="M9 2 L17.5 6.5 L9 11 L0.5 6.5 Z M3.8 9.4 L9 12.2 L14.2 9.4 L14.2 13 C14.2 14.6 11.9 16 9 16 C6.1 16 3.8 14.6 3.8 13 Z"/>
+                </graphic>
+            </ToggleButton>
+
+            <ToggleButton fx:id="navCredits" text="Crédits" onAction="#afficherCredits"
+                          toggleGroup="$navigation"
+                          styleClass="nav-button" maxWidth="Infinity" mnemonicParsing="false">
+                <graphic>
+                    <SVGPath styleClass="nav-icon" fillRule="EVEN_ODD"
+                             content="M9 1 A8 8 0 1 1 9 17 A8 8 0 1 1 9 1 Z M8 7.5 L10 7.5 L10 13.5 L8 13.5 Z M8 4.5 L10 4.5 L10 6.3 L8 6.3 Z"/>
+                </graphic>
+            </ToggleButton>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Region styleClass="sidebar-divider"/>
+            <Label styleClass="sidebar-footer" text="Cégep Marie-Victorin">
+                <VBox.margin>
+                    <Insets top="12.0"/>
+                </VBox.margin>
+            </Label>
+        </VBox>
+    </left>
+
+    <!-- ===================== Contenu ===================== -->
+    <center>
+        <StackPane styleClass="content-area">
+
+            <!-- ========== Accueil ========== -->
+            <VBox fx:id="pageAccueil" styleClass="page" spacing="20.0">
+                <VBox styleClass="card, hero-card">
+                    <ImageView fitHeight="44.0" preserveRatio="true" smooth="true">
+                        <image>
+                            <Image url="@../images/logo-marie-victorin.png"/>
+                        </image>
+                    </ImageView>
+                    <Label styleClass="title-xl" text="Bienvenue sur Scolaris">
+                        <VBox.margin>
+                            <Insets top="10.0"/>
+                        </VBox.margin>
+                    </Label>
+                    <Label styleClass="subtitle" wrapText="true"
+                           text="Gérez les cours, le corps professoral et les étudiants du cégep à partir d'un seul endroit."/>
+                </VBox>
+
+                <HBox styleClass="stat-row" spacing="16.0">
+                    <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <StackPane styleClass="stat-icon">
+                            <SVGPath styleClass="stat-glyph" fillRule="EVEN_ODD"
+                                     content="M1 3 L7 3 Q8.3 3 8.3 4.3 L8.3 16 Q8.3 15 7 15 L1 15 Z M17 3 L11 3 Q9.7 3 9.7 4.3 L9.7 16 Q9.7 15 11 15 L17 15 Z"/>
+                        </StackPane>
+                        <Label fx:id="statCours" styleClass="stat-value" text="0"/>
+                        <Label styleClass="stat-caption" text="Cours"/>
+                    </VBox>
+                    <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <StackPane styleClass="stat-icon">
+                            <SVGPath styleClass="stat-glyph" fillRule="EVEN_ODD"
+                                     content="M9 1.5 A3.75 3.75 0 1 1 9 9 A3.75 3.75 0 1 1 9 1.5 Z M1.5 16.5 C1.5 12.6 4.8 10.5 9 10.5 C13.2 10.5 16.5 12.6 16.5 16.5 Z"/>
+                        </StackPane>
+                        <Label fx:id="statProfesseurs" styleClass="stat-value" text="0"/>
+                        <Label styleClass="stat-caption" text="Professeurs"/>
+                    </VBox>
+                    <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <StackPane styleClass="stat-icon">
+                            <SVGPath styleClass="stat-glyph" fillRule="EVEN_ODD"
+                                     content="M9 2 L17.5 6.5 L9 11 L0.5 6.5 Z M3.8 9.4 L9 12.2 L14.2 9.4 L14.2 13 C14.2 14.6 11.9 16 9 16 C6.1 16 3.8 14.6 3.8 13 Z"/>
+                        </StackPane>
+                        <Label fx:id="statEtudiants" styleClass="stat-value" text="0"/>
+                        <Label styleClass="stat-caption" text="Étudiants"/>
+                    </VBox>
+                </HBox>
+
+                <HBox styleClass="card, hint-card">
+                    <SVGPath styleClass="hint-icon" fillRule="EVEN_ODD"
+                             content="M9 1 A8 8 0 1 1 9 17 A8 8 0 1 1 9 1 Z M8 7.5 L10 7.5 L10 13.5 L8 13.5 Z M8 4.5 L10 4.5 L10 6.3 L8 6.3 Z"/>
+                    <Label styleClass="muted" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                           text="Utilisez le menu de gauche pour consulter, ajouter ou supprimer des cours, des professeurs et des étudiants. Les modifications sont enregistrées automatiquement."/>
+                </HBox>
+            </VBox>
+
+            <!-- ========== Cours ========== -->
+            <VBox fx:id="pageCours" styleClass="page" visible="false" managed="false">
+                <HBox styleClass="page-header">
+                    <VBox spacing="2.0">
+                        <Label styleClass="title" text="Cours"/>
+                        <Label styleClass="subtitle" text="Consultez et gérez les cours offerts."/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Supprimer" onAction="#supprimerCours"
+                            styleClass="button-danger" mnemonicParsing="false"/>
+                    <Button text="+ Ajouter un cours" onAction="#ajouterCours"
+                            styleClass="button-primary" mnemonicParsing="false"/>
+                </HBox>
+                <StackPane styleClass="search-box" maxWidth="340.0" alignment="CENTER_LEFT">
+                    <TextField fx:id="rechercheCours" styleClass="search-field"
+                               promptText="Rechercher un cours…"/>
+                    <SVGPath styleClass="search-icon" mouseTransparent="true" fillRule="EVEN_ODD"
+                             content="M6.5 1 A5.5 5.5 0 1 1 6.5 12 A5.5 5.5 0 1 1 6.5 1 Z M6.5 2.8 A3.7 3.7 0 1 0 6.5 10.2 A3.7 3.7 0 1 0 6.5 2.8 Z M10.2 11.4 L11.4 10.2 L15 13.8 L13.8 15 Z">
+                        <StackPane.margin>
+                            <Insets left="12.0"/>
+                        </StackPane.margin>
+                    </SVGPath>
+                </StackPane>
+                <TableView fx:id="tableCours" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCoursCode" text="Code" prefWidth="130.0"/>
+                        <TableColumn fx:id="colCoursNom" text="Nom" prefWidth="200.0"/>
+                        <TableColumn fx:id="colCoursDescription" text="Description" prefWidth="300.0"/>
+                        <TableColumn fx:id="colCoursProfesseur" text="Professeur" prefWidth="180.0"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                    </columnResizePolicy>
+                    <placeholder>
+                        <Label text="Aucun cours"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- ========== Professeurs ========== -->
+            <VBox fx:id="pageProfesseurs" styleClass="page" visible="false" managed="false">
+                <HBox styleClass="page-header">
+                    <VBox spacing="2.0">
+                        <Label styleClass="title" text="Professeurs"/>
+                        <Label styleClass="subtitle" text="Gérez le corps professoral du cégep."/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Supprimer" onAction="#supprimerProfesseur"
+                            styleClass="button-danger" mnemonicParsing="false"/>
+                    <Button text="+ Ajouter un professeur" onAction="#ajouterProfesseur"
+                            styleClass="button-primary" mnemonicParsing="false"/>
+                </HBox>
+                <StackPane styleClass="search-box" maxWidth="340.0" alignment="CENTER_LEFT">
+                    <TextField fx:id="rechercheProfesseurs" styleClass="search-field"
+                               promptText="Rechercher un professeur…"/>
+                    <SVGPath styleClass="search-icon" mouseTransparent="true" fillRule="EVEN_ODD"
+                             content="M6.5 1 A5.5 5.5 0 1 1 6.5 12 A5.5 5.5 0 1 1 6.5 1 Z M6.5 2.8 A3.7 3.7 0 1 0 6.5 10.2 A3.7 3.7 0 1 0 6.5 2.8 Z M10.2 11.4 L11.4 10.2 L15 13.8 L13.8 15 Z">
+                        <StackPane.margin>
+                            <Insets left="12.0"/>
+                        </StackPane.margin>
+                    </SVGPath>
+                </StackPane>
+                <TableView fx:id="tableProfesseurs" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colProfIdentifiant" text="Identifiant" prefWidth="160.0"/>
+                        <TableColumn fx:id="colProfNom" text="Nom" prefWidth="200.0"/>
+                        <TableColumn fx:id="colProfPrenom" text="Prénom" prefWidth="200.0"/>
+                        <TableColumn fx:id="colProfSalaire" text="Salaire" prefWidth="160.0" styleClass="col-number"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                    </columnResizePolicy>
+                    <placeholder>
+                        <Label text="Aucun professeur"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- ========== Étudiants ========== -->
+            <VBox fx:id="pageEtudiants" styleClass="page" visible="false" managed="false">
+                <HBox styleClass="page-header">
+                    <VBox spacing="2.0">
+                        <Label styleClass="title" text="Étudiants"/>
+                        <Label styleClass="subtitle" text="Consultez et gérez les dossiers étudiants."/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Supprimer" onAction="#supprimerEtudiant"
+                            styleClass="button-danger" mnemonicParsing="false"/>
+                    <Button text="+ Ajouter un étudiant" onAction="#ajouterEtudiant"
+                            styleClass="button-primary" mnemonicParsing="false"/>
+                </HBox>
+                <StackPane styleClass="search-box" maxWidth="340.0" alignment="CENTER_LEFT">
+                    <TextField fx:id="rechercheEtudiants" styleClass="search-field"
+                               promptText="Rechercher un étudiant…"/>
+                    <SVGPath styleClass="search-icon" mouseTransparent="true" fillRule="EVEN_ODD"
+                             content="M6.5 1 A5.5 5.5 0 1 1 6.5 12 A5.5 5.5 0 1 1 6.5 1 Z M6.5 2.8 A3.7 3.7 0 1 0 6.5 10.2 A3.7 3.7 0 1 0 6.5 2.8 Z M10.2 11.4 L11.4 10.2 L15 13.8 L13.8 15 Z">
+                        <StackPane.margin>
+                            <Insets left="12.0"/>
+                        </StackPane.margin>
+                    </SVGPath>
+                </StackPane>
+                <TableView fx:id="tableEtudiants" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colEtuIdentifiant" text="Identifiant" prefWidth="160.0"/>
+                        <TableColumn fx:id="colEtuNom" text="Nom" prefWidth="200.0"/>
+                        <TableColumn fx:id="colEtuPrenom" text="Prénom" prefWidth="200.0"/>
+                        <TableColumn fx:id="colEtuCoteR" text="Cote R" prefWidth="120.0" styleClass="col-number"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                    </columnResizePolicy>
+                    <placeholder>
+                        <Label text="Aucun étudiant"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- ========== Crédits ========== -->
+            <VBox fx:id="pageCredits" styleClass="page" visible="false" managed="false">
+                <VBox spacing="2.0">
+                    <Label styleClass="title" text="Crédits"/>
+                    <Label styleClass="subtitle" text="À propos de l'application."/>
+                </VBox>
+                <VBox styleClass="card, credits-card" maxWidth="640.0">
+                    <HBox spacing="12.0" alignment="CENTER_LEFT">
+                        <Group>
+                            <fx:include source="logo.fxml" scaleX="0.75" scaleY="0.75"/>
+                        </Group>
+                        <Label styleClass="title" text="Scolaris"/>
+                    </HBox>
+                    <Label styleClass="body-text" wrapText="true"
+                           text="Projet final — Programmation orientée objet, Cégep Marie-Victorin"/>
+                    <Label styleClass="muted" text="Réalisé par Elverovski"/>
+                    <Region styleClass="credits-divider">
+                        <VBox.margin>
+                            <Insets top="6.0" bottom="6.0"/>
+                        </VBox.margin>
+                    </Region>
+                    <Label styleClass="section-title" text="TECHNOLOGIES"/>
+                    <FlowPane styleClass="chip-row" hgap="8.0" vgap="8.0">
+                        <Label styleClass="chip" text="Java 21"/>
+                        <Label styleClass="chip" text="JavaFX 21"/>
+                        <Label styleClass="chip" text="Jackson"/>
+                        <Label styleClass="chip" text="Maven"/>
+                    </FlowPane>
+                    <ImageView fitHeight="30.0" preserveRatio="true" smooth="true" opacity="0.85">
+                        <image>
+                            <Image url="@../images/logo-marie-victorin.png"/>
+                        </image>
+                        <VBox.margin>
+                            <Insets top="14.0"/>
+                        </VBox.margin>
+                    </ImageView>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

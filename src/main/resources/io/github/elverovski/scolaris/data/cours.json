@@ -1,0 +1,31 @@
+[ {
+  "code" : "420-1A5-MV",
+  "nom" : "Programmation I",
+  "description" : "Bases de la programmation : variables, conditions, boucles et fonctions.",
+  "professeurId" : "P-1001"
+}, {
+  "code" : "420-2B5-MV",
+  "nom" : "Programmation orientée objet",
+  "description" : "Classes, héritage, interfaces et collections en Java.",
+  "professeurId" : "P-1002"
+}, {
+  "code" : "420-3C5-MV",
+  "nom" : "Interfaces graphiques",
+  "description" : "Conception d'applications de bureau avec JavaFX et FXML.",
+  "professeurId" : "P-1002"
+}, {
+  "code" : "201-NYA-05",
+  "nom" : "Calcul différentiel",
+  "description" : "Limites, dérivées et applications.",
+  "professeurId" : "P-1003"
+}, {
+  "code" : "601-101-MQ",
+  "nom" : "Écriture et littérature",
+  "description" : "Analyse littéraire et rédaction en français.",
+  "professeurId" : "P-1004"
+}, {
+  "code" : "604-100-MQ",
+  "nom" : "Anglais de base",
+  "description" : "Compréhension et communication en anglais.",
+  "professeurId" : "P-1005"
+} ]

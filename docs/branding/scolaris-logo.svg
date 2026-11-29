@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-label="Logo Scolaris">
+  <defs>
+    <linearGradient id="tuile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#047857"/>
+      <stop offset="1" stop-color="#065F46"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#tuile)"/>
+  <!-- Pousse -->
+  <path d="M31 28 H33 V39 H31 Z" fill="#A3E635"/>
+  <path d="M32 32 C30 24 24 20 15 20 C16 28 23 33 32 32 Z" fill="#CDEFD9"/>
+  <path d="M32 29 C33 19 40 13 50 12 C50 23 43 30 32 29 Z" fill="#A3E635"/>
+  <!-- Livre ouvert -->
+  <path d="M10 38 Q21 33 31 39 L31 53 Q21 47 10 52 Z" fill="#FFFFFF"/>
+  <path d="M54 38 Q43 33 33 39 L33 53 Q43 47 54 52 Z" fill="#FFFFFF"/>
+</svg>

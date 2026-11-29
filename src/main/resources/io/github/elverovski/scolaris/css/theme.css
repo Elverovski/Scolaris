@@ -1,0 +1,782 @@
+/*
+ * Scolaris - theme.css
+ * Palette verte inspirée du Cégep Marie-Victorin.
+ * Toutes les couleurs sont définies comme "looked-up colors" sur .root
+ * et réutilisées partout (aucune valeur hexadécimale dans les composants).
+ * Contrastes vérifiés (WCAG 2.1 AA, texte >= 4.5:1).
+ */
+
+/* ==========================================================================
+   1. Jetons de design
+   ========================================================================== */
+
+.root {
+    /* Verts de marque */
+    -sc-green-950: #062A1E;
+    -sc-green-900: #0B3D2C;   /* barre latérale */
+    -sc-green-800: #14523B;   /* élément de navigation sélectionné */
+    -sc-green-700: #065F46;   /* primaire survolé / pressé */
+    -sc-primary:   #047857;   /* émeraude, boutons primaires (blanc 5.48:1) */
+    -sc-green-200: #CDEFD9;   /* sélection non focalisée, surlignage texte */
+    -sc-green-100: #E6F6EC;   /* puces, icônes */
+    -sc-green-50:  #F0F8F3;   /* survol de ligne, en-tête de tableau */
+    -sc-accent:    #A3E635;   /* lime, indicateur actif */
+
+    /* Surfaces et texte */
+    -sc-bg:            #F3F7F4;  /* fond de la zone de contenu */
+    -sc-surface:       #FFFFFF;  /* cartes, champs, tableaux */
+    -sc-row-alt:       #F7FAF8;  /* lignes alternées */
+    -sc-border:        #D5E3DA;  /* bordures décoratives (cartes) */
+    -sc-divider:       #E4EDE7;  /* séparateurs de lignes */
+    -sc-border-strong: #7F998A;  /* bordures de champs (3.08:1) */
+    -sc-text:          #10231A;  /* texte principal (16.4:1) */
+    -sc-text-soft:     #2F4A3C;  /* en-têtes de colonnes */
+    -sc-muted:         #4B6356;  /* texte secondaire (6.5:1) */
+    -sc-placeholder:   #5F7368;  /* texte indicatif (5.1:1) */
+
+    /* Barre latérale */
+    -sc-sidebar-text:  #D3E8DC;  /* sur green-900 : 9.5:1 */
+    -sc-sidebar-muted: #8DB5A0;  /* sur green-900 : 5.4:1 */
+
+    /* Danger */
+    -sc-danger:        #B91C1C;  /* blanc 6.47:1 */
+    -sc-danger-dark:   #991B1B;
+    -sc-danger-bg:     #FEF2F2;
+    -sc-danger-border: #F3B4B4;
+
+    /* Anneau de focus */
+    -sc-ring: rgba(4, 120, 87, 0.28);
+
+    /* Raccordement aux variables de Modena (supprime le bleu par défaut) */
+    -fx-accent: -sc-primary;
+    -fx-focus-color: -sc-primary;
+    -fx-faint-focus-color: rgba(4, 120, 87, 0.18);
+    -fx-selection-bar: -sc-primary;
+    -fx-selection-bar-non-focused: -sc-green-200;
+    -fx-control-inner-background: -sc-surface;
+    -fx-control-inner-background-alt: -sc-row-alt;
+    -fx-dark-text-color: -sc-text;
+    -fx-mid-text-color: -sc-text-soft;
+    -fx-base: #EEF3F0;
+    -fx-background: -sc-bg;
+
+    /* Typographie (JavaFX n'accepte qu'une famille : Segoe UI, sinon police système) */
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+
+    -fx-background-color: -sc-bg;
+}
+
+/* ==========================================================================
+   2. Typographie
+   ========================================================================== */
+
+.label {
+    -fx-text-fill: -sc-text;
+}
+
+.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sc-text;
+}
+
+.title-xl {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sc-green-900;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: -sc-muted;
+}
+
+.muted {
+    -fx-text-fill: -sc-muted;
+}
+
+.section-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sc-muted;
+}
+
+.body-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: -sc-text;
+    -fx-line-spacing: 2px;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sc-text-soft;
+}
+
+.error-label {
+    -fx-background-color: -sc-danger-border, -sc-danger-bg;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: -sc-danger;
+    -fx-font-size: 13px;
+    -fx-graphic-text-gap: 8;
+}
+
+.error-label .error-icon {
+    -fx-fill: -sc-danger;
+}
+
+/* ==========================================================================
+   3. Structure de l'application
+   ========================================================================== */
+
+.app-root {
+    -fx-background-color: -sc-bg;
+}
+
+.content-area {
+    -fx-background-color: -sc-bg;
+}
+
+.page {
+    -fx-padding: 28 32 28 32;
+    -fx-spacing: 16;
+}
+
+.page-header {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ==========================================================================
+   4. Barre latérale
+   ========================================================================== */
+
+.sidebar {
+    -fx-background-color: -sc-green-900;
+    -fx-padding: 24 14 20 14;
+    -fx-spacing: 4;
+    -fx-min-width: 232;
+    -fx-pref-width: 232;
+    -fx-max-width: 232;
+}
+
+.brand {
+    -fx-spacing: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 6 0 6;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.brand-tagline {
+    -fx-text-fill: -sc-sidebar-muted;
+    -fx-font-size: 12px;
+}
+
+.sidebar-section {
+    -fx-text-fill: -sc-sidebar-muted;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 24 10 8 10;
+}
+
+.sidebar-footer {
+    -fx-text-fill: -sc-sidebar-muted;
+    -fx-font-size: 12px;
+    -fx-padding: 0 10 0 10;
+}
+
+.sidebar-divider {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+/* Éléments de navigation (ToggleButton) */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-padding: 9 12 9 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 12;
+    -fx-text-fill: -sc-sidebar-text;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.nav-button .nav-icon {
+    -fx-fill: -sc-sidebar-muted;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-text-fill: white;
+}
+
+.nav-button:hover .nav-icon {
+    -fx-fill: -sc-sidebar-text;
+}
+
+.nav-button:pressed {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Sélectionné : pastille plus claire + barre lime à gauche */
+.nav-button:selected,
+.nav-button:selected:hover {
+    -fx-background-color: -sc-accent, -sc-green-800;
+    -fx-background-insets: 0, 0 0 0 4;
+    -fx-background-radius: 8, 0 8 8 0;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.nav-button:selected .nav-icon {
+    -fx-fill: -sc-accent;
+}
+
+.nav-button:focus-visible {
+    -fx-border-color: -sc-accent;
+}
+
+/* ==========================================================================
+   5. Cartes et tableau de bord
+   ========================================================================== */
+
+.card {
+    -fx-background-color: -sc-border, -sc-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 24;
+    -fx-spacing: 12;
+    -fx-effect: dropshadow(gaussian, rgba(16, 35, 26, 0.07), 14, 0, 0, 3);
+}
+
+.hero-card {
+    -fx-background-color: -sc-border, linear-gradient(to right, -sc-surface 40%, -sc-green-100 100%);
+    -fx-padding: 28 32 28 32;
+    -fx-spacing: 10;
+}
+
+.stat-row {
+    -fx-spacing: 16;
+}
+
+.stat-card {
+    -fx-padding: 20 22 20 22;
+    -fx-spacing: 4;
+}
+
+.stat-icon {
+    -fx-background-color: -sc-green-100;
+    -fx-background-radius: 10;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-pref-width: 40;
+    -fx-pref-height: 40;
+    -fx-max-width: 40;
+    -fx-max-height: 40;
+}
+
+.stat-icon .stat-glyph {
+    -fx-fill: -sc-primary;
+}
+
+.stat-value {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sc-green-900;
+    -fx-padding: 8 0 0 0;
+}
+
+.stat-caption {
+    -fx-font-size: 13px;
+    -fx-text-fill: -sc-muted;
+}
+
+.hint-card {
+    -fx-padding: 18 22 18 22;
+    -fx-spacing: 14;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.hint-card .hint-icon {
+    -fx-fill: -sc-primary;
+}
+
+.credits-card {
+    -fx-padding: 32;
+    -fx-spacing: 14;
+}
+
+.credits-divider {
+    -fx-background-color: -sc-border;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.chip-row {
+    -fx-hgap: 8;
+    -fx-vgap: 8;
+}
+
+.chip {
+    -fx-background-color: -sc-green-200, -sc-green-100;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 999, 999;
+    -fx-padding: 5 14 5 14;
+    -fx-text-fill: -sc-green-700;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+}
+
+/* ==========================================================================
+   6. Boutons
+   ========================================================================== */
+
+.button {
+    -fx-background-color: -sc-border-strong, -sc-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 8 16 8 16;
+    -fx-text-fill: -sc-text;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -sc-text-soft, -sc-green-50;
+}
+
+.button:pressed {
+    -fx-background-color: -sc-text-soft, -sc-green-100;
+}
+
+.button:focus-visible {
+    -fx-background-color: -sc-ring, -sc-primary, -sc-surface;
+    -fx-background-insets: -3, 0, 1.5;
+    -fx-background-radius: 11, 8, 6.5;
+}
+
+/* Secondaire (Annuler) */
+.button.button-secondary {
+    -fx-background-color: -sc-border-strong, -sc-surface;
+    -fx-text-fill: -sc-text;
+}
+
+.button.button-secondary:hover {
+    -fx-background-color: -sc-text-soft, -sc-green-50;
+}
+
+/* Primaire (Ajouter, Enregistrer) */
+.button.button-primary {
+    -fx-background-color: -sc-primary;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+}
+
+.button.button-primary:hover {
+    -fx-background-color: -sc-green-700;
+}
+
+.button.button-primary:pressed {
+    -fx-background-color: -sc-green-900;
+}
+
+.button.button-primary:focus-visible {
+    -fx-background-color: -sc-ring, -sc-green-700;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 11, 8;
+}
+
+/* Danger (Supprimer) : contour rouge, rempli au survol */
+.button.button-danger {
+    -fx-background-color: -sc-danger-border, -sc-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-text-fill: -sc-danger;
+}
+
+.button.button-danger:hover {
+    -fx-background-color: -sc-danger, -sc-danger;
+    -fx-text-fill: white;
+}
+
+.button.button-danger:pressed {
+    -fx-background-color: -sc-danger-dark, -sc-danger-dark;
+    -fx-text-fill: white;
+}
+
+.button.button-danger:focus-visible {
+    -fx-background-color: rgba(185, 28, 28, 0.25), -sc-danger, -sc-surface;
+    -fx-background-insets: -3, 0, 1.5;
+    -fx-background-radius: 11, 8, 6.5;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* ==========================================================================
+   7. Champs de saisie
+   ========================================================================== */
+
+.text-field,
+.text-area {
+    -fx-background-color: -sc-border-strong, -sc-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-text-fill: -sc-text;
+    -fx-prompt-text-fill: -sc-placeholder;
+    -fx-highlight-fill: -sc-green-200;
+    -fx-highlight-text-fill: -sc-text;
+    -fx-font-size: 13px;
+}
+
+.text-field {
+    -fx-padding: 8 12 8 12;
+}
+
+.text-field:hover,
+.text-area:hover {
+    -fx-background-color: -sc-text-soft, -sc-surface;
+}
+
+.text-field:focused,
+.text-area:focused {
+    -fx-background-color: -sc-ring, -sc-primary, -sc-surface;
+    -fx-background-insets: -3, 0, 2;
+    -fx-background-radius: 11, 8, 6;
+    -fx-prompt-text-fill: -sc-placeholder;
+}
+
+.text-area {
+    -fx-padding: 2;
+}
+
+.text-area .content {
+    -fx-background-color: transparent;
+    -fx-padding: 6 10 6 10;
+}
+
+.text-area .scroll-pane,
+.text-area .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Champ de recherche avec loupe */
+.search-box {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.search-field {
+    -fx-padding: 8 12 8 34;
+}
+
+.search-icon {
+    -fx-fill: -sc-placeholder;
+}
+
+/* ComboBox */
+.combo-box-base {
+    -fx-background-color: -sc-border-strong, -sc-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 2 0 2 4;
+    -fx-cursor: hand;
+}
+
+.combo-box-base:hover {
+    -fx-background-color: -sc-text-soft, -sc-surface;
+}
+
+.combo-box-base:focused,
+.combo-box-base:showing {
+    -fx-background-color: -sc-ring, -sc-primary, -sc-surface;
+    -fx-background-insets: -3, 0, 2;
+    -fx-background-radius: 11, 8, 6;
+}
+
+.combo-box > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -sc-text;
+    -fx-padding: 6 8 6 8;
+}
+
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 0 8;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -sc-muted;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -sc-border, -sc-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(16, 35, 26, 0.16), 16, 0, 0, 4);
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: -sc-text;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover {
+    -fx-background-color: -sc-green-50;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: -sc-green-200;
+    -fx-text-fill: -sc-text;
+}
+
+/* ==========================================================================
+   8. Tableaux
+   ========================================================================== */
+
+.table-view {
+    -fx-background-color: -sc-border, -sc-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 1;
+    -fx-table-cell-border-color: transparent;
+    -fx-table-header-border-color: -sc-border;
+}
+
+.table-view:focused {
+    -fx-background-color: -sc-border, -sc-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -sc-green-50;
+    -fx-background-radius: 11 11 0 0;
+    -fx-border-color: transparent transparent -sc-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-size: 42;
+}
+
+.table-view .column-header {
+    -fx-padding: 0 4 0 4;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -sc-text-soft;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 8 0 8;
+}
+
+.table-view .column-header .arrow {
+    -fx-background-color: -sc-muted;
+}
+
+.table-view .column-drag-header {
+    -fx-background-color: rgba(4, 120, 87, 0.25);
+}
+
+.table-view .column-overlay {
+    -fx-background-color: rgba(4, 120, 87, 0.10);
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -sc-muted;
+    -fx-font-size: 14px;
+}
+
+.table-row-cell {
+    -fx-background-color: -sc-surface;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent -sc-divider transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 40;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -sc-row-alt;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: -sc-green-100;
+}
+
+.table-row-cell:empty,
+.table-row-cell:empty:hover {
+    -fx-background-color: -sc-surface;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:focused {
+    -fx-background-insets: 0;
+}
+
+.table-row-cell .table-cell {
+    -fx-text-fill: -sc-text;
+    -fx-border-color: transparent;
+    -fx-padding: 0 12 0 12;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Colonnes numériques (Salaire, Cote R) alignées à droite */
+.table-row-cell .table-cell.col-number {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 0 20 0 12;
+}
+
+.table-view .column-header.col-number .label {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 0 16 0 8;
+}
+
+/* Sélection : vert plein quand le tableau a le focus, vert pâle sinon */
+.table-row-cell:filled:selected {
+    -fx-background-color: -sc-green-200;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: -sc-text;
+}
+
+.table-view:focused .table-row-cell:filled:selected {
+    -fx-background-color: -sc-primary;
+    -fx-border-color: transparent;
+}
+
+.table-view:focused .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+.table-view .table-cell:selected {
+    -fx-background-color: transparent;
+}
+
+/* ==========================================================================
+   9. Barres de défilement
+   ========================================================================== */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 2;
+}
+
+.scroll-bar .track,
+.scroll-bar .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -sc-border-strong;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-opacity: 0.55;
+}
+
+.scroll-bar .thumb:hover,
+.scroll-bar .thumb:pressed {
+    -fx-opacity: 0.9;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.table-view .corner {
+    -fx-background-color: transparent;
+}
+
+/* ==========================================================================
+   10. Formulaires (fenêtres modales)
+   ========================================================================== */
+
+.form-root {
+    -fx-background-color: -sc-surface;
+    -fx-padding: 28 28 24 28;
+    -fx-spacing: 20;
+}
+
+.form-header {
+    -fx-spacing: 4;
+}
+
+.form-fields {
+    -fx-spacing: 14;
+}
+
+.field {
+    -fx-spacing: 6;
+}
+
+.form-footer {
+    -fx-spacing: 10;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 16 0 0 0;
+    -fx-border-color: -sc-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ==========================================================================
+   11. Infobulles et dialogues
+   ========================================================================== */
+
+.tooltip {
+    -fx-background-color: -sc-green-950;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 6 10 6 10;
+}
+
+.dialog-pane {
+    -fx-background-color: -sc-surface;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-padding: 0;
+}
